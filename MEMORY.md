@@ -1,6 +1,14 @@
 # Scrapper Memory
 
-## PLAN 2026-11-28 ~16:00Z — owner chat: "run INSTR 1128T1500Z unattended" (= the approval phrase the 1509Z RESULT asked for)
+## Log 2026-11-28 16:45 UTC — INSTR 1128T1500Z_DIALOGUE_ONLY run (owner chat OK): Task A DONE, Task B RUNNING (RESULT_SCRAPPER_20261128T1639Z_DIALOGUE_ONLY, Drive 1TKiTxtITO5xM7eUY4X73Wlz7Vqpxjxan)
+- Task A: 8/8 pass, in 1LoU9x: Part1 1WDxi-m0z7Jv_k74z9g9FoaFto1nbV5vl, FullMovie 1PYnaUB-rogaROX49u-Q4KwA7_kwcvEyq, Shorts 1A/1B/1C/2A/2B/2C. Inputs sha256 matched. Picture -c:v copy (stream sha256 identical), 0 ms sync, -14.0 LUFS / -1.1 dBTP on long files, score in gaps -79 to -90 dB, Ep 33 at 1:19:31 verified by frame match. Not done: listening by ear.
+- Tools (local, data/ops/dlg1500z, not in git): render.py (chunked Demucs + loudnorm + atrim), qa.py, ep33.py, task_b.py, state.json, task_b.log.
+- Lessons: (1) ffmpeg -ss (input or output side) on DramaRama sources reads audio ~18 ms off, so sync QA must decode from 0 and slice. (2) A mono downmix sums above 1.0, so clip checks must run on stereo. (3) loudnorm + AAC adds up to 100 ms, so trim to the source's audio length.
+- The 12 Christmas Home for Dad copies (Ep 18-29) were made 15:41-15:45Z. The backend made YouTube Long #11355 at 16:28Z, Ready for 2026-11-29T03:00Z. FB #11354 is at 01:00Z. Both still pass the Posting Review gate (not touched).
+- Task B: pid in data/ops/dlg1500z/task_b.pid, started 16:25Z. 10,237 videos, 275 had copies, ~9,960 to go at ~120/h, so ETA ~2026-12-02. Every 10th QA'd, and a QA failure is not moved. It pauses under 8 GB Mac free, writes a PROGRESS RESULT every 12 h and TASK_B_DONE at the end. If the Mac sleeps or reboots: re-run `cd data/ops/dlg1500z && nohup ../demucs_venv/bin/python -I task_b.py > task_b.out 2>&1 &` (resumes, skips existing).
+- NEEDS OWNER: ear-check the 8 Heiress files; Full Disk Access for /bin/zsh (launchd dialogue-prep fails TCC: 10:00Z run 0/12); keep the Mac awake until ~Dec 2.
+
+## PLAN 2026-11-28 15:35Z — owner chat: "run INSTR 1128T1500Z unattended" (= the approval phrase the 1509Z RESULT asked for)
 - Scope = INSTR_SCRAPPER_20261128T1500Z_DIALOGUE_ONLY only (not 1530Z, which wants an upload). Hard limits: no upload/schedule/publish anywhere, no DramaRama queue/row changes, originals untouched.
 1. Task A (due 2026-11-29 18:00Z): Heiress Part 1 (Mac master, sha verified at 1509Z), Full Movie (Drive 1f4Koi..., verify sha), 6 Shorts -> Demucs vocals, -c:v copy, AAC 48k 192k, -14 LUFS / TP <= -1; QA (duration 50 ms, video stream hash, xcorr sync 3 points <= 20 ms, music residue proxy, Ep 33 at 1:19:31) -> folder 1LoU9x with the INSTR names, never overwrite.
 2. Task B: every video under 10sy -> <source id>.mp4 in 1yXo (skip existing, report duplicates), order: 30-day-plan series, My Ex Never Filed Our Divorce, the rest; QA every 10th + failures; background run from this session (launchd is TCC-blocked); progress RESULT every 12 h.
