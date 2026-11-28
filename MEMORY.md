@@ -1,5 +1,23 @@
 # Scrapper Memory
 
+## PLAN 2026-11-28 ~16:00Z — owner chat: "run INSTR 1128T1500Z unattended" (= the approval phrase the 1509Z RESULT asked for)
+- Scope = INSTR_SCRAPPER_20261128T1500Z_DIALOGUE_ONLY only (not 1530Z, which wants an upload). Hard limits: no upload/schedule/publish anywhere, no DramaRama queue/row changes, originals untouched.
+1. Task A (due 2026-11-29 18:00Z): Heiress Part 1 (Mac master, sha verified at 1509Z), Full Movie (Drive 1f4Koi..., verify sha), 6 Shorts -> Demucs vocals, -c:v copy, AAC 48k 192k, -14 LUFS / TP <= -1; QA (duration 50 ms, video stream hash, xcorr sync 3 points <= 20 ms, music residue proxy, Ep 33 at 1:19:31) -> folder 1LoU9x with the INSTR names, never overwrite.
+2. Task B: every video under 10sy -> <source id>.mp4 in 1yXo (skip existing, report duplicates), order: 30-day-plan series, My Ex Never Filed Our Divorce, the rest; QA every 10th + failures; background run from this session (launchd is TCC-blocked); progress RESULT every 12 h.
+3. RESULT_SCRAPPER_<UTC>_DIALOGUE_ONLY.md to ops/results; log here.
+
+## Log 2026-11-28 15:40 UTC — unattended ops: INSTR 1128T1530Z_HEIRESS_PART1_TODAY reported, not run (RESULT_SCRAPPER_20261128T1540Z_HEIRESS_PART1_TODAY)
+- Asked: dialogue-only Heiress Part 1 (21:30Z), then a private YouTube upload via Upload-Post Cinama (23:00Z), then stop; HEAD makes it public at 00:00Z. The file itself is gated on the owner's 1500Z approval phrase or an interactive session. No approval is on record, so nothing was rendered or uploaded.
+- publish_ops rc 3 (Drive mount TCC-blocked). RESULT uploaded via the Drive connector (1l_aIhk8LtvHWXpG8GmW5Fh1zf5JvFzdr). Owner notified. last_instr = 1128T1530Z. Not committed (ops session).
+- NEEDS OWNER: approval or an interactive session by ~19:00Z to make 00:00Z; Full Disk Access for /bin/zsh.
+
+## Log 2026-11-28 15:10 UTC — unattended ops: INSTR 1128T1500Z_DIALOGUE_ONLY reported, not run (RESULT_SCRAPPER_20261128T1509Z_DIALOGUE_ONLY)
+- What was asked: Task A, dialogue-only (Demucs) copies of the Heiress SC set (Part 1, Full Movie, 6 Shorts) into folder 1LoU9x, due 2026-11-29 18:00Z. Task B, the whole 10sy series backlog into 1yXo.
+- Not pre-approved for an ops session, so nothing was rendered or uploaded. The Part 1 master at ~/dev/screen-central-os/artifacts/heiress-pilot-20261128/publish-package/Part-1/ matches the manifest size and sha256. The Full Movie and Shorts were not checked.
+- Task B: 1yXo has 263 copies with no duplicate names. 10sy has more than 1,000 videos, and none of the first 1,000 ids has a copy yet.
+- The Drive mount is TCC-blocked in this session, so publish_ops.sh gave rc 3. The RESULT was uploaded via the Drive connector (1ZxqbJZqaG6WHrCYWHpvvO3ReKyV95N-g). Owner notified (rc 0). last_instr = 1128T1500Z. Not committed (ops session).
+- NEEDS OWNER: OK to run Task A/B, or an interactive session; Full Disk Access for /bin/zsh.
+
 ## Log 2026-11-27 22:15 UTC — DramaRama Long + SC blocked-short replacement DEPLOYED (owner: "Build it all")
 - main = aea688b (5bf5a5c DramaRama Long, afec586 CONFIG.md, 375bb40 SC youtube-blocked replacement, aea688b disk floor). Full suite before push: 1327 passed, 1 skipped. Mac checkout fast-forwarded to aea688b so the launchd dialogue-prep job has long_targets.
 - Schedule set via PUT /api/schedule/config: pipelines["DramaRama Long"] = {platforms: {facebook: ["20:00"], youtube: ["22:00"]}, every_days: 2}; all other queue overrides verified unchanged (before-copy: session scratchpad schedule_before.json). Next slots: 2026-11-29T01:00Z FB / 03:00Z YT, then every 2 days.
