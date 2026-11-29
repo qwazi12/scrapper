@@ -1,5 +1,24 @@
 # Scrapper Memory
 
+## PLAN 2026-11-30 00:00Z — owner chat: "run INSTR 1129T1640Z unattended, push"
+1. Undo snapshot (DramaRama rows + schedule).
+2. Pilot list: drop #7949/#9288/#11340 (Spanish titles), re-label groups from each Ep 1's content (not the title), re-rank family/custody > hidden identity > divorce > revenge > romance > fantasy; backfill if any English series is left.
+3. From Mon Nov 30, pins only (no code): 09 My Ex, 11 the day's best pilot, 13/15/17/23 next pilots, 19/21 Sunblade. Planner Facebook 0/day (set at 04:30Z Mon, after Sun's last planner post), the same way X is paused. Pinned rows are Facebook-only; YouTube goes back on them after their FB post.
+4. Promotions are run by daily.py: >=10k views at 24 h -> Ep 2+ pinned into 09/19 from the next day; 3k-9,999 -> Ep 2 once in the next 11:00 pilot slot. Max 2 promoted.
+5. Daily RESULT adds the recuts' 24 h views and the page's daily Insights views.
+6. c0cf8cd NOT deployed (INSTR §4: owner OK pending). RESULT to ops/results; log here; push MEMORY.md.
+
+## Log 2026-11-29 16:40 UTC — unattended ops: INSTR 1129T1640Z_DR_FB_PLAN_FIXES reported, not run (RESULT_SCRAPPER_20261129T1637Z_DR_FB_PLAN_FIXES, Drive 1joPhwXPhCbnkxfuug8pa0hDjrmMefvE6)
+- Asked (HEAD): from Mon Nov 30 09:00 ET = My Ex, 11:00 = best family/custody pilot Ep 1, a 4th afternoon pilot, Sunblade 19/21 only (pins + undo snapshot, no code); drop Spanish pilots #7949/#9288/#11340, backfill English, fix the group labels (Zeus/Jackpot/Fourth and Goal); run promotions without waiting (>10k at 24 h -> Ep 2+ into 09/19; 3k-9,999 -> +1 ep); don't deploy c0cf8cd (Ep. N suffix) without the owner's OK; 12:30Z daily RESULT to add the recuts' 24 h views + page Insights daily views.
+- Pins/plan edits are not pre-approved for an ops session, so nothing changed. publish_ops rc 3 (TCC). Uploaded via the Drive connector. notify sent. last_instr = 1129T1640Z. Not committed (ops session).
+- NEEDS OWNER: "run INSTR 1129T1640Z unattended" (or an interactive session) before 2026-11-30 14:00Z; confirm standing auto-promotion pins; OK for c0cf8cd.
+
+## Log 2026-11-29 14:10 UTC — unattended ops: INSTR 1129T1345Z_HEIRESS_THUMBNAILS reported, not run (RESULT_SCRAPPER_20261129T1408Z_HEIRESS_THUMBNAILS, Drive 1rAxnu7lfLSQU6FF1YSR1hOKrnrmu0S_Q)
+- Asked: cover PNGs from Ep 1/Ep 33 frame 0, Part1_v2 and FullMovie_v1 thumbnails (1280x720), and the 6 dialogue Shorts with a 0.4 s cover intro + QA, all into 1LoU9x, held for HEAD review, due 18:00Z. No YouTube change.
+- Not pre-approved for an ops session (it renders media and uploads to Drive), so nothing was made. 1LoU9x still has only the 8 dialogue files. The 68 sources are on the Mac; frame 0 was not checked for a cover.
+- publish_ops rc 3 (TCC). RESULT went up via the Drive connector. notify rc 0. last_instr = 1129T1345Z. Not committed (ops session).
+- NEEDS OWNER: "run INSTR 1129T1345Z unattended" or an interactive session; Full Disk Access for /bin/zsh.
+
 ## PLAN 2026-11-29 00:05Z — owner chat: "run INSTR 1128T2345Z and 1129T0005Z unattended" + "run INSTR 1128T1530Z step 2 — private upload of Heiress Part 1"
 1. Heiress Part 1 (1530Z step 2): Upload-Post profile Cinama, youtube only, private, no publishAt, metadata per INSTR (title, release-sheet description + chapters, tags, Ep 1 ~0:43 thumbnail 1280x720 "PART 1"). Check it doesn't already exist first. Report request_id, video id, time. Stop after private upload (HEAD publishes).
 2. DramaRama FB (2345Z + 0005Z): undo snapshot first; new FB caption/title format on all DR FB rows next 30 days (YT/X untouched, order/slots/media untouched); recuts Heiress + My Ex "The Beginning" for Sun 09/11 ET (else Mon); two-lane plan from Mon Nov 30 (winner 09/11/19/21, pilot 13/15/17/23 Ep 1 of new English series); prime 240 FB posts Nov 29 - Dec 28; Screen Central/ICK/Flamingo untouched.
