@@ -1575,6 +1575,17 @@ approval step). Plan: 1) drive the live site (owner's Chrome, already signed in 
 through every page/tab/button incl. one real post; 2) record each result; 3) report issues ranked; 4) fix after the
 owner reviews (credit-check false positives, inspection backfill for old renders, bulk send approval).
 
+### 2026-11-29 — Heiress Part 1 private on Screen Central; DramaRama FB 1M plan live
+- Heiress Part 1 uploaded PRIVATE to @screen.central (YouTube BvQwKqTDgog, request heiress-p1-20261129T000305Z, 00:47:56Z, thumbnail set). The direct Upload-Post API was used because MCP staging caps files at 500 MB. HEAD publishes.
+- DR FB copy (INSTR 1128T2345Z): 172 rows got the new hook format, 0 QA refusals. Undo: data/ops/drfb_pre_20261129T002357Z.json + drfb1129/applied_*.json.
+- Recuts: #11356 Heiress and #11357 My Ex are pinned for Sun 09/11 ET.
+- 28 pilot Ep1s are pinned Mon–Sun 13/15/17/23 ET, Facebook only.
+- Planner FB slots: 13–23 ET on Sun. They switch to 09/11/19/21 at 04:30Z Mon (drfb1129/switch_mon.sh).
+- daily.py runs in the background (24 h views, YouTube restore on pilots, daily RESULT 12:30Z). caffeinate runs 5 days.
+- Verified: pins/plan via API; 1328 tests pass on branch dr-ep-fallback (c0cf8cd, NOT pushed — needs owner OK).
+- Assumed/not verified: the Sun 09 ET recut post itself, and the Mon 04:30Z switch.
+- Known: tonight's Sat 21/23 ET rows (4989, 5131) keep their old copy.
+
 ### Live test results 2026-10-20 (Claude, owner's signed-in Chrome; one real post)
 WORKS: every page loads, no console errors; queue lists/filters/archive; per-platform chips on posted rows; Post Now
 (#845 → YT SKjdjK2uxeI, FB 1153986026957104, IG DeuZpFXjGyi); schedule/next times; Drive Sync runs; voice test
@@ -2354,6 +2365,9 @@ E (cap) → A (list) → B (switch) → C (mass render) → D (mass queue). Test
 - Not verified: automation actually starting a breakdown on prod (it's off until the owner switches it on); render batch on prod.
 
 ### Pending / Next
+- Owner OK to push/deploy dr-ep-fallback; then strip " (Ep. N)" from FB titles
+- Check the recut posts (14:00/16:00Z Sun) and the switch_mon run (04:30Z Mon)
+- Act on daily promotion calls; second recuts (Ep 3–5) Thu Dec 3; pilots for Dec 17–28 are placeholders
 - [DONE 2026-10-17 a3fce00] Posting failed: "Instagram description is too long (3723). Maximum 2200" (#749, the
   horror countdown). Fix in upload_post.upload_video for every post: per-platform caption limits — YouTube keeps the
   full text (≤5000, no < >, tags ≤500 chars) in youtube_description, Facebook full in facebook_description, the
