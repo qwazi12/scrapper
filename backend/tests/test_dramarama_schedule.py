@@ -565,3 +565,15 @@ def test_dramarama_daily_limit_counts_hours_not_rows(session, drama):
         b = ep(session, "Beta", n, status="archived", accounts=("Dramarama:youtube",)); b.scheduled_at = et(3, h)
     session.commit()
     assert qm.posted_today(session, "DramaRama", et(3, 17)) == 3       # 6 rows, 3 posting hours
+
+
+def test_episode_read_from_underscored_file_name_when_title_has_no_ep():
+    """2026-11-29: Facebook hook titles drop "Ep. N"; the Drive file name ("..._EP024_...") still gives the episode,
+    and a title's "Ep. N" keeps winning wherever it was read before."""
+    hook = QueueItem(pipeline="DramaRama", source="DramaRama / My Ex [1]", title="Pulled from the river, she learns",
+                     video_name="20261025_My Ex Never Filed Our Divorce_EP024_Aun casada EP24_7700503350336408853.mp4")
+    assert qm.drama_series_episode(hook) == ("My Ex [1]", 24)
+    old = QueueItem(pipeline="DramaRama", source="DramaRama / S", title="Hook | S Ep. 7", video_name="20261025_S_EP009_x.mp4")
+    assert qm.drama_series_episode(old) == ("S", 7)
+    none = QueueItem(pipeline="DramaRama", source="DramaRama / S", title="A recut with no episode", video_name="A recut with no episode")
+    assert qm.drama_series_episode(none) == ("S", None)

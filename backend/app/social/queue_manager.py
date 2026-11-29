@@ -1299,6 +1299,9 @@ def drama_series_episode(item: QueueItem) -> tuple[str, int | None]:
     in the file name (EP010), or "Ep. 10" in a reviewed title."""
     series = (item.source or "").partition(" / ")[2].strip()
     m = re.search(r"\bEP\s*0*(\d+)", item.video_name or "", re.I) or re.search(r"\bEp\.\s*(\d+)", item.title or "")
+    # Drive file names put "_" before EP ("..._EP024_..."), which \b doesn't see (2026-11-29): read it there too, last,
+    # so a title without "Ep. N" (Facebook hook titles, INSTR 1128T2345Z) keeps its episode. Rows read today don't change.
+    m = m or re.search(r"(?<![A-Za-z0-9])EP\s*0*(\d+)", item.video_name or "", re.I)
     return series, (int(m.group(1)) if m else None)
 
 
