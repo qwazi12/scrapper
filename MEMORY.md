@@ -1,5 +1,10 @@
 # Scrapper Memory
 
+## PLAN 2026-11-29 00:05Z — owner chat: "run INSTR 1128T2345Z and 1129T0005Z unattended" + "run INSTR 1128T1530Z step 2 — private upload of Heiress Part 1"
+1. Heiress Part 1 (1530Z step 2): Upload-Post profile Cinama, youtube only, private, no publishAt, metadata per INSTR (title, release-sheet description + chapters, tags, Ep 1 ~0:43 thumbnail 1280x720 "PART 1"). Check it doesn't already exist first. Report request_id, video id, time. Stop after private upload (HEAD publishes).
+2. DramaRama FB (2345Z + 0005Z): undo snapshot first; new FB caption/title format on all DR FB rows next 30 days (YT/X untouched, order/slots/media untouched); recuts Heiress + My Ex "The Beginning" for Sun 09/11 ET (else Mon); two-lane plan from Mon Nov 30 (winner 09/11/19/21, pilot 13/15/17/23 Ep 1 of new English series); prime 240 FB posts Nov 29 - Dec 28; Screen Central/ICK/Flamingo untouched.
+3. RESULTs to ops/results (HEIRESS upload, DR_FB_SEO, DR_FB_DAILY setup); log here.
+
 ## Log 2026-11-28 16:45 UTC — INSTR 1128T1500Z_DIALOGUE_ONLY run (owner chat OK): Task A DONE, Task B RUNNING (RESULT_SCRAPPER_20261128T1639Z_DIALOGUE_ONLY, Drive 1TKiTxtITO5xM7eUY4X73Wlz7Vqpxjxan)
 - Task A: 8/8 pass, in 1LoU9x: Part1 1WDxi-m0z7Jv_k74z9g9FoaFto1nbV5vl, FullMovie 1PYnaUB-rogaROX49u-Q4KwA7_kwcvEyq, Shorts 1A/1B/1C/2A/2B/2C. Inputs sha256 matched. Picture -c:v copy (stream sha256 identical), 0 ms sync, -14.0 LUFS / -1.1 dBTP on long files, score in gaps -79 to -90 dB, Ep 33 at 1:19:31 verified by frame match. Not done: listening by ear.
 - Tools (local, data/ops/dlg1500z, not in git): render.py (chunked Demucs + loudnorm + atrim), qa.py, ep33.py, task_b.py, state.json, task_b.log.
