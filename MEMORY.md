@@ -8,6 +8,15 @@
 5. Daily RESULT adds the recuts' 24 h views and the page's daily Insights views.
 6. c0cf8cd NOT deployed (INSTR §4: owner OK pending). RESULT to ops/results; log here; push MEMORY.md.
 
+## Log 2026-11-30 00:10 UTC — INSTR 1129T1640Z DR FB plan fixes run (owner chat OK) — RESULT_SCRAPPER_20261130T0007Z_DR_FB_PLAN_FIXES
+- Planner DramaRama Facebook = 0/day (like X), set 00:00Z and verified; only pins post FB. YouTube 8 times unchanged.
+- Pins via data/ops/drfb1129/fb_plan.py (idempotent, rebuilt from the queue): 09 My Ex, 11 best pilot, 13/15/17/23 pilots, 19/21 Sunblade; 147 pins, 0 errors, 8/day Nov 30-Dec 12, no double-booked hour. Pinned rows are FB-only; daily.py puts YouTube back (Ready + Dramarama:youtube, pin cleared) after the FB post. Sun night #4986 02Z + #5128 04Z pinned FB-only.
+- Pilots: removed #7949 #9288 #11340 (Spanish titles), #9625 (same Ep 1 as #6907), #8145 (same as #7888); groups re-labelled from transcripts (pilot_groups.json). 67 pilots, no English backfill left. ALERT: pilots run out Sun Dec 13; then 3 posts/day.
+- daily.py v2 (background task from this session): 24 h views, YouTube restore, promotion rule executed (>=10k -> 09/19 from next day; 3k-9,999 -> Ep 2 once at 11:00; <3k drop), exits 10 if a promoted series needs copy; 12:30Z RESULT adds recuts' 24 h views + Insights page_video_views.
+- Unpin through PATCH needs pinned_at "" (null leaves the pin).
+- Undo: data/ops/drfb_pre_20261129T235827Z.json + drfb_sched_pre_20261129T235827Z.json; drfb1129/fb_plan_applied_*.json.
+- Not done: c0cf8cd still not deployed (owner OK pending). Verified via API; posting of Mon pins not yet observed.
+
 ## Log 2026-11-29 16:40 UTC — unattended ops: INSTR 1129T1640Z_DR_FB_PLAN_FIXES reported, not run (RESULT_SCRAPPER_20261129T1637Z_DR_FB_PLAN_FIXES, Drive 1joPhwXPhCbnkxfuug8pa0hDjrmMefvE6)
 - Asked (HEAD): from Mon Nov 30 09:00 ET = My Ex, 11:00 = best family/custody pilot Ep 1, a 4th afternoon pilot, Sunblade 19/21 only (pins + undo snapshot, no code); drop Spanish pilots #7949/#9288/#11340, backfill English, fix the group labels (Zeus/Jackpot/Fourth and Goal); run promotions without waiting (>10k at 24 h -> Ep 2+ into 09/19; 3k-9,999 -> +1 ep); don't deploy c0cf8cd (Ep. N suffix) without the owner's OK; 12:30Z daily RESULT to add the recuts' 24 h views + page Insights daily views.
 - Pins/plan edits are not pre-approved for an ops session, so nothing changed. publish_ops rc 3 (TCC). Uploaded via the Drive connector. notify sent. last_instr = 1129T1640Z. Not committed (ops session).
@@ -2384,6 +2393,8 @@ E (cap) → A (list) → B (switch) → C (mass render) → D (mass queue). Test
 - Not verified: automation actually starting a breakdown on prod (it's off until the owner switches it on); render batch on prod.
 
 ### Pending / Next
+- 2026-12-13 pilot stock ends — HEAD/owner to choose: <60 s Ep 1s, non-English, new series, or 4 pilots/day
+- HEAD to confirm assumptions: 2nd promoted -> 11/21; extra Ep 2 judged >=10k else drop
 - Owner OK to push/deploy dr-ep-fallback; then strip " (Ep. N)" from FB titles
 - Check the recut posts (14:00/16:00Z Sun) and the switch_mon run (04:30Z Mon)
 - Act on daily promotion calls; second recuts (Ep 3–5) Thu Dec 3; pilots for Dec 17–28 are placeholders
