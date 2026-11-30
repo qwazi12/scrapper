@@ -1,5 +1,10 @@
 # Scrapper Memory
 
+## Log 2026-11-30 02:10 UTC — owner re-sent "run INSTR 1129T1640Z, 1130T0005Z and 1130T0015Z unattended": already running; checked
+- No INSTR changes since 0015Z. daily.py + comments.py alive; 11 "next" replies made 01:11-02:00Z, 0 blocks.
+- comments.py: Upload-Post can return a FB timeout as http 200 success:false -> now handled as a timeout (read first, retry next scan only if not posted). Worker restarted (state kept).
+- Owner still to store the setup-token in Keychain (service claude-oauth-token); rewrite.py reads it if present.
+
 ## Log 2026-11-30 01:15 UTC — INSTR 1130T0005Z learning loop + 1130T0015Z FB comments running (owner chat OK) — RESULT_SCRAPPER_20261130T0113Z_DR_LEARNING_AND_COMMENTS_SETUP
 - daily.py v3 (background task): 6 h + 24 h views, rule-based tags -> data/ops/drfb_learning.csv, top/bottom 3 + pattern line, comments + spam list + hook rewrites in the 12:30Z RESULT; surge (>=5k in 6 h -> next 2 parts into 09/11/19); nightly 03:00Z rewrite.py --next48 (headless claude -p, QA by apply_copy, keeps stronger hooks); promotion -> rewrite for its parts + NEEDS_RECUT.json (watcher task wakes the session to cut "The Beginning").
 - fb_plan.py: surge rows + FIX: past slots no longer consume episodes (would have unpinned future rows from Tue). Simulated Tue: 0 churn.
