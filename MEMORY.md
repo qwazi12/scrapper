@@ -1,5 +1,13 @@
 # Scrapper Memory
 
+## Log 2026-11-30 01:15 UTC — INSTR 1130T0005Z learning loop + 1130T0015Z FB comments running (owner chat OK) — RESULT_SCRAPPER_20261130T0113Z_DR_LEARNING_AND_COMMENTS_SETUP
+- daily.py v3 (background task): 6 h + 24 h views, rule-based tags -> data/ops/drfb_learning.csv, top/bottom 3 + pattern line, comments + spam list + hook rewrites in the 12:30Z RESULT; surge (>=5k in 6 h -> next 2 parts into 09/11/19); nightly 03:00Z rewrite.py --next48 (headless claude -p, QA by apply_copy, keeps stronger hooks); promotion -> rewrite for its parts + NEEDS_RECUT.json (watcher task wakes the session to cut "The Beginning").
+- fb_plan.py: surge rows + FIX: past slots no longer consume episodes (would have unpinned future rows from Tue). Simulated Tue: 0 churn.
+- First rewrite: 16 reviewed, 7 applied (rewrite_*.json before/after), 9 kept. apply_copy no longer adds " (Ep. N)".
+- Surge applied by hand for My Ex Part 24 (59,717 views at 7.2 h): Parts 27/28 Mon 09/11 ET; pilots shifted 1 slot.
+- comments.py (data/ops/drfb_comments, background task): 139 tasks on 95 posts since Nov 4, 3-5 min pace; 8 spam/slur listed (not hidden). First stop 01:06Z was Upload-Post's own API read limit (no comment made) -> reads throttled 2.5 s + retry_after.
+- NEEDS OWNER: `claude setup-token` before Dec 5-8 (headless sign-in expires); keep Mac awake + session open.
+
 ## PLAN 2026-11-30 01:00Z — owner chat: "INSTR 1129T1640Z, 1130T0005Z and 1130T0015Z unattended — including future promotion pins, comments and replies"
 1. 1640Z: already run (pins, FB 0/day, promotions automated). Keep running.
 2. 0005Z learning loop: daily.py records views at 6 h + 24 h, tags each post (hook type, stakes, trope, lane, slot, length, episode position, caption format) into data/ops/drfb_learning.csv; top 3 / bottom 3 + pattern line in the 12:30Z RESULT. >=5k in 6 h -> page comment + next 2 parts pinned into the next 09/11/19 slots. Nightly: rewrite the next 48 h of FB hooks toward "shock, then her protective choice" (true to transcript; QA'd by apply_copy), before/after in the RESULT. Promoted series: "The Beginning" recut, at the next 09:00 ET.
