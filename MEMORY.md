@@ -8,6 +8,11 @@
 5. Daily RESULT adds the recuts' 24 h views and the page's daily Insights views.
 6. c0cf8cd NOT deployed (INSTR §4: owner OK pending). RESULT to ops/results; log here; push MEMORY.md.
 
+## Log 2026-11-30 00:25 UTC — DEPLOYED c0cf8cd as 81975c2 (owner chat: "And deploy")
+- Railway 976f7f4a SUCCESS; /api/health ok. Tests 38/38 (file), 1328 full suite on same code.
+- Stripped " (Ep. N)" from 54 DramaRama FB titles (file name gives same N); undo data/ops/drfb1129/strip_ep_*.json.
+- Verified: My Ex/Sunblade not held on YouTube; pins unchanged (fb_plan dry 0 changes). Rollback: revert 81975c2 + restore titles.
+
 ## Log 2026-11-30 00:10 UTC — INSTR 1129T1640Z DR FB plan fixes run (owner chat OK) — RESULT_SCRAPPER_20261130T0007Z_DR_FB_PLAN_FIXES
 - Planner DramaRama Facebook = 0/day (like X), set 00:00Z and verified; only pins post FB. YouTube 8 times unchanged.
 - Pins via data/ops/drfb1129/fb_plan.py (idempotent, rebuilt from the queue): 09 My Ex, 11 best pilot, 13/15/17/23 pilots, 19/21 Sunblade; 147 pins, 0 errors, 8/day Nov 30-Dec 12, no double-booked hour. Pinned rows are FB-only; daily.py puts YouTube back (Ready + Dramarama:youtube, pin cleared) after the FB post. Sun night #4986 02Z + #5128 04Z pinned FB-only.
@@ -16,6 +21,11 @@
 - Unpin through PATCH needs pinned_at "" (null leaves the pin).
 - Undo: data/ops/drfb_pre_20261129T235827Z.json + drfb_sched_pre_20261129T235827Z.json; drfb1129/fb_plan_applied_*.json.
 - Not done: c0cf8cd still not deployed (owner OK pending). Verified via API; posting of Mon pins not yet observed.
+
+## Log 2026-11-30 00:08 UTC — unattended ops: INSTR 1130T0005Z_DR_LEARNING_LOOP reported, not run (RESULT_SCRAPPER_20261130T0008Z_DR_LEARNING_LOOP, Drive 1TTdDGGfXTD6ArwgRpMgI9QjmKcKeVoRW)
+- Asked (HEAD): drfb_learning.csv with 6 h/24 h views and tags per DR FB post + top/bottom 3 daily; nightly rewrite of the next 48 h of FB hooks toward "shock, then her protective choice"; >=5k in 6 h -> FB comment (Beginning + next part) and pin the next 2 parts into 09/11/19 ET; auto "The Beginning" recut for each promoted series. Evidence: My Ex Part 24 hit 20k in 6 h with the new caption.
+- Not pre-approved for an ops session, so nothing changed. The 1640Z chat approval does not carry over. publish_ops rc 3 (TCC); uploaded via the Drive connector. notify rc 0. last_instr = 1130T0005Z. Not committed (ops session).
+- NEEDS OWNER: "run INSTR 1130T0005Z unattended" or an interactive session; confirm the caption rewrites, FB comments, fast pins and auto recuts (disk).
 
 ## Log 2026-11-29 16:40 UTC — unattended ops: INSTR 1129T1640Z_DR_FB_PLAN_FIXES reported, not run (RESULT_SCRAPPER_20261129T1637Z_DR_FB_PLAN_FIXES, Drive 1joPhwXPhCbnkxfuug8pa0hDjrmMefvE6)
 - Asked (HEAD): from Mon Nov 30 09:00 ET = My Ex, 11:00 = best family/custody pilot Ep 1, a 4th afternoon pilot, Sunblade 19/21 only (pins + undo snapshot, no code); drop Spanish pilots #7949/#9288/#11340, backfill English, fix the group labels (Zeus/Jackpot/Fourth and Goal); run promotions without waiting (>10k at 24 h -> Ep 2+ into 09/19; 3k-9,999 -> +1 ep); don't deploy c0cf8cd (Ep. N suffix) without the owner's OK; 12:30Z daily RESULT to add the recuts' 24 h views + page Insights daily views.
