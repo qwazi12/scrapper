@@ -1,5 +1,12 @@
 # Scrapper Memory
 
+## PLAN 2026-11-30 01:00Z — owner chat: "INSTR 1129T1640Z, 1130T0005Z and 1130T0015Z unattended — including future promotion pins, comments and replies"
+1. 1640Z: already run (pins, FB 0/day, promotions automated). Keep running.
+2. 0005Z learning loop: daily.py records views at 6 h + 24 h, tags each post (hook type, stakes, trope, lane, slot, length, episode position, caption format) into data/ops/drfb_learning.csv; top 3 / bottom 3 + pattern line in the 12:30Z RESULT. >=5k in 6 h -> page comment + next 2 parts pinned into the next 09/11/19 slots. Nightly: rewrite the next 48 h of FB hooks toward "shock, then her protective choice" (true to transcript; QA'd by apply_copy), before/after in the RESULT. Promoted series: "The Beginning" recut, at the next 09:00 ET.
+3. 0015Z comments: comments.py worker, 1 action every 3-5 min (<=40/h), never the same text twice in a row: back catalog since Nov 4 (page comment "▶ Part N+1: <url>" + beginning recut for My Ex/Heiress; replies to "next"-type with the next link, 5+ wordings; thanks + story question for emoji/praise; spam/slurs listed, not hidden), skipping HEAD's 8 posts; hourly new comments on last 7 days; new-part and 5k-view comments. Stop + report at the first rate limit or spam block. Read before retry on timeout.
+4. Hook writing unattended: headless `claude -p` (text in, JSON out), applied only through apply_copy QA.
+5. RESULTs to ops/results; log here; push.
+
 ## PLAN 2026-11-30 00:00Z — owner chat: "run INSTR 1129T1640Z unattended, push"
 1. Undo snapshot (DramaRama rows + schedule).
 2. Pilot list: drop #7949/#9288/#11340 (Spanish titles), re-label groups from each Ep 1's content (not the title), re-rank family/custody > hidden identity > divorce > revenge > romance > fantasy; backfill if any English series is left.
@@ -7,6 +14,11 @@
 4. Promotions are run by daily.py: >=10k views at 24 h -> Ep 2+ pinned into 09/19 from the next day; 3k-9,999 -> Ep 2 once in the next 11:00 pilot slot. Max 2 promoted.
 5. Daily RESULT adds the recuts' 24 h views and the page's daily Insights views.
 6. c0cf8cd NOT deployed (INSTR §4: owner OK pending). RESULT to ops/results; log here; push MEMORY.md.
+
+## Log 2026-11-30 00:37 UTC — unattended ops: INSTR 1130T0015Z_DR_FB_COMMENTS reported, not run (RESULT_SCRAPPER_20261130T0036Z_DR_FB_COMMENTS, Drive 1NS1OgUCKrQNScoMrnSG-4RXcve3ovBhq)
+- Asked (HEAD): DR FB back catalog since Nov 4, next-part page comments + replies to "next"-type comments (paced 3-5 min, <=40/h); hourly ongoing replies; comment within 1 h of 5k views; list spam/slur comments for owner (don't hide).
+- FB comments aren't pre-approved for an ops session, so nothing was posted. INSTR read via connector was cut off at ~3 KB. publish_ops rc 3 (TCC); uploaded via the Drive connector. Notify sent. last_instr = 1130T0015Z. Not committed (ops session).
+- NEEDS OWNER: "run INSTR 1130T0015Z unattended" or an interactive session; confirm pace, the standing hourly job, and posting via Upload-Post.
 
 ## Log 2026-11-30 00:25 UTC — DEPLOYED c0cf8cd as 81975c2 (owner chat: "And deploy")
 - Railway 976f7f4a SUCCESS; /api/health ok. Tests 38/38 (file), 1328 full suite on same code.
