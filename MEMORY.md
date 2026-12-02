@@ -1,5 +1,28 @@
 # Scrapper Memory
 
+## PLAN 2026-12-02 01:50Z — owner chat: "Stop posting the screen central clips to YouTube and start posting DramaRama videos; start with a series not posted to DramaRama yet and ensure that stays that way"
+1. Series: "Ex Hunted Me in Court After I Fled Pregnant [7672862069703595025]" (58 eps, English audio checked by Whisper; never in the DramaRama queue; HEAD's 1130T1330Z pick).
+2. Undo snapshot of every Cinama row + the schedule first.
+3. Clips off YouTube: every Ready/Review Movie Clips-group row "Cinama:*" -> Cinama:facebook + instagram + x (FB/IG/X unchanged). NOT YouTube 0/day: a skipped platform returns the row to Ready owing YouTube and it would burn Movie Clips slots.
+4. New queue "Screen Central DramaRama": the episodes, YouTube-only (Cinama:youtube), dialogue-only copies from "DramaRama YouTube dialogue-only" (owner 2026-11-06 rule), at the clips' 8 YouTube times. Ep 9 + 19-22 copies failed QA -> re-render; Ep 9+ held in Review until those pass.
+5. Keep it off DramaRama: move the series' Drive folder out of Long Form Studio/DramaRama (a DramaRama Drive sync imports every folder there) + guard loop: new Movie Clips rows lose YouTube; any DramaRama row for the series is held + reported.
+6. LongForm/Countdowns YouTube unchanged. Log here; push.
+
+## Log 2026-11-30 23:06 UTC — unattended ops: INSTR 1130T1330Z_SC_GREENLIGHT_EX_HUNTED_ME reported, not run (RESULT_SCRAPPER_20261130T2306Z, Drive 1RSQJWXIboDZijLnsV0pFoLVUkbLicos_)
+- Asked (HEAD): stage "Ex Hunted Me in Court After I Fled Pregnant" (58 eps) for Screen Central YouTube: dialogue-only copies + QA fix, Part 1/Full Movie/6 Shorts, private uploads; nothing public until Lift STOP.
+- Not pre-approved -> nothing run. Read-only peek: no DR rows for the series in today's POSTED export or the pilot files; language/episode count not checked. publish_ops rc 3; uploaded via Drive connector. notify sent. last_instr = 1130T1330Z. Not committed (ops session).
+- NEEDS OWNER: "run INSTR 1130T1330Z unattended".
+
+## Log 2026-11-30 20:07 UTC — unattended ops: #5389 Dramarama:youtube 502, uncertain, not retried (RESULT_SCRAPPER_20261130T2006Z, Drive 1c-JzSiEsqkjwjEggAGiHxkWBZHHLpB2u)
+- Christmas Home for Dad Ep. 12, 20:00Z slot: Upload-Post nginx 502 at ~20:03:54Z after upload, no request_id; app state "unknown", row stays "posting". Uncertain -> no retry/move. FB already posted.
+- publish_ops rc 3 (TCC); uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: check Dramarama YouTube for the Ep. 12 upload; if missing, "Didn't post — retry" on #5389 (re-plans to next free HH:00).
+
+## Log 2026-11-30 02:37 UTC — unattended ops: INSTR 1129T2100Z_DR_FB_12_TO_16_PER_DAY + 1130T0230Z_DR_FB_PHOTOS_STORIES_TEXT reported, not run (RESULT_SCRAPPER_20261130T0236Z_DR_FB_12_16_AND_PHOTOS_STORIES, Drive 1NnwKxpRsGnYCae6tyz_evJ9UIuIGBKT4)
+- 2100Z: DR FB 12/day from Mon Nov 30 (winner 07/09/11/12/19/20/21/22, pilot 13/15/17/23 ET), ramp to 16/day Thu Dec 3 (+08/10/14/16) if the median 24 h views drop no more than 20%, re-prime 30 days. 0230Z: Page Story per reel + 2 teasers/day, 2 photo posts (10/18 ET), 1 text post (16 ET), format tags, 5-day report.
+- More posts per day / new post types are not pre-approved, so nothing changed; 8/day pins stay. Upload-Post FB Story support not checked. publish_ops rc 3 (TCC); uploaded via the Drive connector. notify sent. last_instr = 1130T0230Z. Not committed (ops session).
+- NEEDS OWNER: "run INSTR 1129T2100Z unattended" / "run INSTR 1130T0230Z unattended" (or interactive). Pilot pool already ends Dec 13 at 4/day.
+
 ## Log 2026-11-30 02:10 UTC — owner re-sent "run INSTR 1129T1640Z, 1130T0005Z and 1130T0015Z unattended": already running; checked
 - No INSTR changes since 0015Z. daily.py + comments.py alive; 11 "next" replies made 01:11-02:00Z, 0 blocks.
 - comments.py: Upload-Post can return a FB timeout as http 200 success:false -> now handled as a timeout (read first, retry next scan only if not posted). Worker restarted (state kept).
