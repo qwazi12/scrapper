@@ -1,5 +1,14 @@
 # Scrapper Memory
 
+## Log 2026-12-02 23:30 UTC — INSTR 1202T1310Z run unattended (owner: "run INSTR 1202T1310Z unattended") — RESULT_SCRAPPER_20261202T2330Z_SC_DAILY_LAUNCH (Drive 1CH76NGP5Ny8y1kzF6BeqjE7s37Gm-BI6; local data/ops/results/)
+- §0: 3,219 Cinama clip rows → Ready FB/IG/X only; LongForm #4819/#4824/#4840/#4830 deleted; #9687 ≠ Ex Hunted (not exclusive, restored); Lucifer Short YNjPRLGa1qI private. Snapshot sc_1310z/q_pre_20261202T222631Z.json.
+- Screen Central schedule (publishAt UTC, all private until then): ExH P1 68PqomveMQI 12-03 00:00 · ExH P2 eJm_ALepMzg 12-04 00:00 · 60 Days P1 QPfa_P-5hns 12-05 00:00 · 60 Days P2 Ppab7-qlmSw 12-06 00:00 · Raccoon P1 uploading (target 12-07 00:00). Playlist PLdi09AXa4Wss.
+- Day-2 Shorts EP025/030/036/041 scheduled via Upload-Post scheduledDate 12-03 17/19/21/23Z, public, playlist + AI flag (sc_exhunted/out/day2_shorts_scheduled.json). Verify ids after they post.
+- First Five: 60 Days EP47 fixed (cfr encode); Renovation EP25 still residue → Renovation moved behind Raccoon. Prova skipped. Christmas split 1–43/44–86.
+- Daily cap observed ~6/rolling 24h → long-form kept, Shorts cut.
+- NOT verified: Studio public gate (no Studio access); A/B tests not started (Studio-only). Upload-Post payment failed — uploads stop 12-09 12:27Z (owner must pay).
+- Pending: Raccoon P1 publishAt; Raccoon P2 render/upload (12-08 00:00Z); then Renovation (needs EP25) or Christmas; day-2 Short ids; S5/S6 retry 04:30Z 12-03.
+
 ## Log 2026-12-02 22:20 UTC — owner chat "Set up and let's do ab tests and also start posting" (+ Ex Hunted A/B PDF, First Five + Reviewed Entries 118/209 PDFs) — executing INSTR 1202T1310Z §1, §2, §4 (Screen Central YouTube only)
 - Ex Hunted Part 1 68PqomveMQI: title "She Fled While Pregnant. Her Ex Came After Her in Court | Part 1", thumbnail A (approved; source is only 949x534 -> 1280x720), AI disclosure on, publishAt 2026-12-03T00:00Z (19:00 ET Dec 2).
 - Shorts S1 UGNDRnZBGcI 02:00Z, S2 DBKeKtPq2tA 04:00Z, S3 K01m2ymXeGQ 13:00Z, S4 X9RnK1YXHJs 15:00Z (Dec 3). Full Movie m2t15zRlXBQ stays private (publishAt cleared; verified via youtube_read).
