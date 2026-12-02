@@ -284,8 +284,14 @@ def sync_drive_to_queue(
 
     # A section with its own profile (DramaRama, The ICK Room): every video in its folder, series
     # subfolders included, goes to that section's queue and schedule (owner, 2026-11-01).
-    from .social.queue_manager import OWN_PROFILES
+    from .social.queue_manager import OWN_PROFILES, DRAMARAMA, DRAMARAMA_LONG, sc_exclusive
     section = next((name for name in OWN_PROFILES if name.lower() == parent_name.strip().lower()), None)
+    if section in (DRAMARAMA, DRAMARAMA_LONG):
+        # Screen Central-only series (INSTR 1202T0200Z) are never imported into a DramaRama queue.
+        excluded = [name for _, name in targets if sc_exclusive(name)]
+        targets = [(fid, name) for fid, name in targets if not sc_exclusive(name)]
+        if excluded:
+            logbus.log("info", "drive_sync_sc_exclusive", f"Not imported into {section} (Screen Central-only): {', '.join(excluded)}")
 
     from sqlalchemy import func
     # New imports go to the back of the posting order.

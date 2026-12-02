@@ -584,7 +584,7 @@ def plan_schedule(s: Session, now: datetime.datetime) -> int:
             # Its explicit conditional plan owns these fields. Generic schedule
             # changes/ticks must neither reorder it nor activate an unbound row.
             continue
-        if not it.accounts or not has_video_source(it):
+        if not it.accounts or not has_video_source(it) or drama_lane_refuses(it):
             if it.scheduled_at is not None:
                 it.scheduled_at = None
                 changed += 1
@@ -1088,6 +1088,28 @@ DRAMARAMA_PROFILES = {"Dramarama"}   # the Upload-Post profile name, exactly
 # its own queue so none of the shorts' rules (episode order, permits, 8/day, #shorts) apply to it.
 DRAMARAMA_LONG = "DramaRama Long"
 DRAMARAMA_LONG_NETS = {"facebook", "youtube"}
+# Screen Central-only series (owner + HEAD INSTR 1202T0200Z): no DramaRama lane ever posts them — FB winners, pilots,
+# recuts, Stories/photos, YouTube — whatever later instruction or promotion rule picks them. Every future Screen Central
+# series is added here. Series id (the [id] on its Drive folder) -> name; a row matches on either.
+SC_EXCLUSIVE_SERIES = {
+    "7672862069703595025": "Ex Hunted Me in Court After I Fled Pregnant",
+}
+
+
+def sc_exclusive(item: Any) -> bool:
+    """Is this row (or a Drive folder name, given as a string) one of the Screen Central-only series?"""
+    text = item if isinstance(item, str) else " ".join(
+        str(getattr(item, k, None) or "") for k in ("source", "video_name", "title"))
+    low = text.lower()
+    return any(sid in text or name.lower() in low for sid, name in SC_EXCLUSIVE_SERIES.items())
+
+
+def drama_lane_refuses(item: Any) -> bool:
+    """A Screen Central-only series in any DramaRama queue or aimed at the DramaRama profile."""
+    return sc_exclusive(item) and (getattr(item, "pipeline", None) in (DRAMARAMA, DRAMARAMA_LONG)
+                                   or any(_profile(a) in DRAMARAMA_PROFILES for a in getattr(item, "accounts", None) or []))
+
+
 OWN_PROFILES = {ICK_ROOM: ICK_ROOM_PROFILES, DRAMARAMA: DRAMARAMA_PROFILES, DRAMARAMA_LONG: DRAMARAMA_PROFILES}   # section -> the only profiles it uses
 LOCKED_PROFILES = ICK_ROOM_PROFILES | DRAMARAMA_PROFILES                     # never used by any other queue
 DRAMA_ACTIVE_SERIES = 2   # DramaRama series posting at a time; the next starts when one runs out (owner, 2026-11-03)
@@ -1404,7 +1426,8 @@ def drama_net_plans(s: Session, now: datetime.datetime):
     plus (rows, due ids, held reasons). plan_dramarama and the next-7-days export (owner, 2026-11-07) both use it."""
     tz = ZoneInfo(_schedule_cfg["timezone"])
     times = timed_platforms(DRAMARAMA)
-    rows = s.query(QueueItem).filter(QueueItem.pipeline == DRAMARAMA).all()
+    rows = [it for it in s.query(QueueItem).filter(QueueItem.pipeline == DRAMARAMA).all()
+            if not sc_exclusive(it)]                    # Screen Central-only series never get a DramaRama slot
     due = {it.id for it in rows if it.status == "ready" and _is_due(it, now)}
     from ..models import DramaRecord
     from .. import publication_journal as journal
@@ -1650,6 +1673,9 @@ async def _publish_queue_item_owned(item_id: int, s: Session, regular: bool = Fa
         raise ValueError(f"Queue item {item_id} not found")
     from .. import drama_controls
     from fastapi import HTTPException
+    if drama_lane_refuses(item):
+        # Hard exclusion (INSTR 1202T0200Z): pinned, promoted or approved — a Screen Central-only series never posts here.
+        raise upload_post.PayloadBlocked("Screen Central-only series: no DramaRama lane may post it (SC_EXCLUSIVE_SERIES)")
     if drama_guarded(s, item):
         try: drama_controls.admission(s, item)
         except HTTPException as exc:
