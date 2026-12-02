@@ -1,5 +1,19 @@
 # Scrapper Memory
 
+## Log 2026-12-02 22:20 UTC — owner chat "Set up and let's do ab tests and also start posting" (+ Ex Hunted A/B PDF, First Five + Reviewed Entries 118/209 PDFs) — executing INSTR 1202T1310Z §1, §2, §4 (Screen Central YouTube only)
+- Ex Hunted Part 1 68PqomveMQI: title "She Fled While Pregnant. Her Ex Came After Her in Court | Part 1", thumbnail A (approved; source is only 949x534 -> 1280x720), AI disclosure on, publishAt 2026-12-03T00:00Z (19:00 ET Dec 2).
+- Shorts S1 UGNDRnZBGcI 02:00Z, S2 DBKeKtPq2tA 04:00Z, S3 K01m2ymXeGQ 13:00Z, S4 X9RnK1YXHJs 15:00Z (Dec 3). Full Movie m2t15zRlXBQ stays private (publishAt cleared; verified via youtube_read).
+- Part 2 (EP030-058) rendering -> upload private, publishAt 2026-12-04T00:00Z; thumb_A_part2; then Part 1 desc gets Part 2 link.
+- First Five QA (data/ops/sc_first5): 41 clipping copies remade + 10 missing made (old copies in sc_first5/replaced/). Clean: Christmas 86/86, Prova 59/59, Raccoon 57/57, Renovation 57/58 (EP25 residue), 60 Days 59/60 (EP47 picture-ends-early). Prova skipped (INSTR: Portuguese).
+- I briefly started Full Movie renders (fullmovie.py) before reading INSTR 1202T1310Z; stopped before any upload.
+- NOT done: INSTR §0 (FB/IG/X clip restore, #9687, LongForm drops, Lucifer private) and §3 Studio public gate — no Studio access; Part 1/Shorts will go public at publishAt without the Studio check (owner said start posting). A/B tests are Studio-only.
+- Upload-Post billing: last $24 payment failed; uploads stop 2026-12-09 12:27Z unless owner pays.
+
+## Log 2026-12-02 13:40 UTC — unattended ops: INSTR 1202T1310Z_SC_DAILY_LAUNCH reported, not run (RESULT_SCRAPPER_20261202T1340Z, Drive 12KL627VMXSupokI1wsweg8aRMaa-OY8-)
+- Asked (HEAD/owner): restore 3,223 paused Cinama clip rows to FB/IG/X; hold DR FB #9687 + compare with Ex Hunted EP001 (maybe exclusive list); drop LongForm #4819/#4824/#4840/#4830; Lucifer Short YNjPRLGa1qI private; render + upload Ex Hunted Part 2 private; titles/thumbs/A-B/playlist; SC daily 19:00 long + 8 Shorts ET; then First Five (skip 006).
+- Gated on owner phrase, not pre-approved -> nothing changed. publish_ops rc 3; uploaded via Drive connector. notify sent. last_instr = 1202T1310Z. Not committed (ops session).
+- NEEDS OWNER: "run INSTR 1202T1310Z unattended" + Studio Manager invite for the Chrome account (public gate).
+
 ## Log 2026-12-02 04:05 UTC — INSTR 1202T0200Z_DR_YOUTUBE_TO_SCREEN_CENTRAL run; public posting BLOCKED on Studio access (RESULT_SCRAPPER_20261202T0400Z_DR_YOUTUBE_TO_SCREEN_CENTRAL, Drive 1mthmCrPgBfYZxj8KJ1_uTkK1u2-9kbFc)
 - STOP done: DramaRama youtube 0/day (lane was @watchdramarama; 2,312 Ready + 2,939 Review rows still owe YT, FB untouched); 3,219 SC clip rows + 4 LongForm -> Review; my 58 single-episode SC rows -> Review. Undo snapshots in data/ops/.
 - Ex Hunted: 58/58 dialogue-only copies pass QA (fixes for 9/13/19-22/24/25/28/35/36/38/52). Renders: Part 1 44:01, Full Movie 1:30:36, both -14 LUFS.
