@@ -1,5 +1,13 @@
 # Scrapper Memory
 
+## Log 2026-12-02 02:30 UTC — Screen Central YouTube: clips stopped, DramaRama series "Ex Hunted Me in Court After I Fled Pregnant" posting (owner chat)
+- 3,868 Movie Clips-group rows: "Cinama:*" -> Cinama:facebook/instagram/x (bulk set_accounts). FB/IG/X unchanged. #1161 (YouTube-only, Retry) left as is. Movie Clips YouTube times NOT set to 0 on purpose (skipped platform -> Ready -> burns slots).
+- New queue "Screen Central DramaRama" (schedule override: YouTube 08-22 ET every 2 h, 8/day = the clips' old times). 58 rows #11359-#11416, Cinama:youtube only, drive_link = dialogue-only copies; Part 1 22:00 ET Dec 1, Part 58 08:00 ET Dec 9, episode order verified.
+- Ep 9/19-22 copies re-made (vocals peak -1 dBFS, frames passed through); all pass Task B's QA gate.
+- Kept off DramaRama: series folder moved (same shared drive, ids kept, Drive confirms) to Long Form Studio/Screen Central DramaRama; 0 DramaRama rows. sc_guard.py (background, 10 min): strips YouTube from new clip rows, holds any DramaRama row of the series, logs to data/ops/sc_dr1202/guard.log. Stop: touch STOP.
+- Undo: data/ops/sc_pre_20261202T014320Z.json + sc_sched_pre_*.json; created.json. LongForm/Countdowns still post to Screen Central YouTube (not clips).
+- Next: when Part 58 is queued out (~Dec 9) pick the next never-on-DramaRama English series (same script, change SERIES).
+
 ## PLAN 2026-12-02 01:50Z — owner chat: "Stop posting the screen central clips to YouTube and start posting DramaRama videos; start with a series not posted to DramaRama yet and ensure that stays that way"
 1. Series: "Ex Hunted Me in Court After I Fled Pregnant [7672862069703595025]" (58 eps, English audio checked by Whisper; never in the DramaRama queue; HEAD's 1130T1330Z pick).
 2. Undo snapshot of every Cinama row + the schedule first.
