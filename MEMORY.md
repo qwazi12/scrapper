@@ -1,5 +1,18 @@
 # Scrapper Memory
 
+## Log 2026-12-02 04:05 UTC — INSTR 1202T0200Z_DR_YOUTUBE_TO_SCREEN_CENTRAL run; public posting BLOCKED on Studio access (RESULT_SCRAPPER_20261202T0400Z_DR_YOUTUBE_TO_SCREEN_CENTRAL, Drive 1mthmCrPgBfYZxj8KJ1_uTkK1u2-9kbFc)
+- STOP done: DramaRama youtube 0/day (lane was @watchdramarama; 2,312 Ready + 2,939 Review rows still owe YT, FB untouched); 3,219 SC clip rows + 4 LongForm -> Review; my 58 single-episode SC rows -> Review. Undo snapshots in data/ops/.
+- Ex Hunted: 58/58 dialogue-only copies pass QA (fixes for 9/13/19-22/24/25/28/35/36/38/52). Renders: Part 1 44:01, Full Movie 1:30:36, both -14 LUFS.
+- PRIVATE on @screen.central: Part 1 68PqomveMQI, Full Movie m2t15zRlXBQ, S1 UGNDRnZBGcI, S2 DBKeKtPq2tA, S3 K01m2ymXeGQ, S4 X9RnK1YXHJs. S5/S6 hit YouTube daily upload limit -> retry job data/ops/sc_exhunted/retry_s56.py after 06:05Z.
+- Exclusion SC_EXCLUSIVE_SERIES deployed 83da656, 8 tests.
+- BLOCKED: Chrome account lacks Screen Central -> no strike/claim check -> nothing public, nothing scheduled. Part 1 title got truncated by YouTube ("...in Court Part"); shorter title previewed, needs owner OK.
+- Pending: owner/HEAD Studio check + Related Video on Shorts; then publish per package (Day1 19:00 ET Part 1 ...). Task B patched but old backlog copies still clip (not re-made).
+
+## Log 2026-12-02 03:06 UTC — unattended ops: 4 Screen Central LongForm rows past-slot + freshness hold, NEEDS OWNER (RESULT_SCRAPPER_20261202T0305Z, Drive 1c4Q-MYNFbgc0el8thYZsRdioJzfUajz7)
+- #4819 Tulsa King, #4824 Helluva Boss, #4840 Ted Lasso, #4830 Cyberpunk Edgerunners: Review, Decision=Approve in the sheet, but slots Nov 9-12 8 PM ET and notes "Freshness hold: voiceover calls a past release date upcoming". Gate refuses (past slot); no pre-approved action fits. Nothing changed.
+- publish_ops rc 3 (mount not visible); uploaded via Drive connector. notify sent. No INSTR handled. Not committed (ops session).
+- NEEDS OWNER: drop (Skip) like #4828/#4829, or re-script + new LongForm 8 PM slot. Gate re-flags them every :05/:35 until then.
+
 ## PLAN 2026-12-02 02:45Z — owner chat: run INSTR 1202T0200Z_DR_YOUTUBE_TO_SCREEN_CENTRAL unattended (supersedes 1202T0100Z, 1130T1330Z and my 02:30Z single-episode switch)
 1. STOP (done 02:36Z): DramaRama YouTube 0/day (planner lane off, FB untouched); my 58 single-episode rows #11359-11416 -> Review. Next: every Ready clip row (and LongForm/Countdowns, also on Cinama YouTube) -> Review (pause, ids logged). Count DR YouTube rows + channel.
 2. Ex Hunted: EP057 language check; QA every one of the 58 dialogue-only copies (qa.py); re-make failures (passthrough frames + peak fix).
