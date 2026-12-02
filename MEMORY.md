@@ -1,5 +1,19 @@
 # Scrapper Memory
 
+## PLAN 2026-12-02 02:45Z — owner chat: run INSTR 1202T0200Z_DR_YOUTUBE_TO_SCREEN_CENTRAL unattended (supersedes 1202T0100Z, 1130T1330Z and my 02:30Z single-episode switch)
+1. STOP (done 02:36Z): DramaRama YouTube 0/day (planner lane off, FB untouched); my 58 single-episode rows #11359-11416 -> Review. Next: every Ready clip row (and LongForm/Countdowns, also on Cinama YouTube) -> Review (pause, ids logged). Count DR YouTube rows + channel.
+2. Ex Hunted: EP057 language check; QA every one of the 58 dialogue-only copies (qa.py); re-make failures (passthrough frames + peak fix).
+3. Render Part 1 (EP001-029) + Full Movie (EP001-058) from the copies; chapters recomputed from the render.
+4. Upload Part 1 PRIVATE (Upload-Post Cinama, AI disclosure on, thumbnail as-is). Studio checks (strike, claims) via the signed-in Chrome; public at 19:00 ET only if clear; then package schedule (Shorts 11:00, Full Movie Day 4 19:00).
+5. Code: hard exclusion list SC_EXCLUSIVE_SERIES for every DramaRama lane (planner, send, Drive import) + test; push + deploy (asked for by the INSTR).
+6. RESULT to ops/results; log here; push.
+
+## Log 2026-12-02 02:06 UTC — unattended ops: INSTR 1202T0100Z_SC_SWITCH_TO_DRAMA + 1202T0200Z_DR_YOUTUBE_TO_SCREEN_CENTRAL reported, not run (RESULT_SCRAPPER_20261202T0206Z, Drive 1rzSv23-O0uaGdcvG2ZSq3N75nAJabsoT)
+- Both gated on owner phrase; not pre-approved. 0200Z supersedes 0100Z: pause DR YouTube lane + SC clip rows, SC carries DR drama long-form only (Part 1/Full Movie/Shorts, private first, strike check), planner exclusion list + test.
+- CONFLICT: the 02:30Z owner-chat queue #11359-#11416 posts single episodes on SC YouTube from 22:00 ET Dec 1; 0200Z says no single-episode uploads. DR YouTube lane not paused. Nothing changed.
+- publish_ops rc 3 (mount not visible); uploaded via Drive connector. notify sent. last_instr = 1202T0200Z. Not committed (ops session).
+- NEEDS OWNER: keep the episode queue, or "run INSTR 1202T0200Z unattended".
+
 ## Log 2026-12-02 02:30 UTC — Screen Central YouTube: clips stopped, DramaRama series "Ex Hunted Me in Court After I Fled Pregnant" posting (owner chat)
 - 3,868 Movie Clips-group rows: "Cinama:*" -> Cinama:facebook/instagram/x (bulk set_accounts). FB/IG/X unchanged. #1161 (YouTube-only, Retry) left as is. Movie Clips YouTube times NOT set to 0 on purpose (skipped platform -> Ready -> burns slots).
 - New queue "Screen Central DramaRama" (schedule override: YouTube 08-22 ET every 2 h, 8/day = the clips' old times). 58 rows #11359-#11416, Cinama:youtube only, drive_link = dialogue-only copies; Part 1 22:00 ET Dec 1, Part 58 08:00 ET Dec 9, episode order verified.
