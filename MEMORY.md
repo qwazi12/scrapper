@@ -1,5 +1,12 @@
 # Scrapper Memory
 
+## Log 2026-12-03 12:25 UTC — Renovation scheduled; Christmas P2 blocked on disk space
+- Renovation P1 YuZhXWVbcb4 publishAt 12-09 00:00Z, P2 LDMxowwiJJQ publishAt 12-10 00:00Z (verified via youtube_read; AI flag on; chapters skip EP25).
+- Christmas P1 rendered OK (sc_first5/out/christmas_1.mp4, 43 eps, 65.8 min, -14.3 LUFS) — not uploaded yet (target 12-11 00:00Z).
+- Christmas P2: Drive dialogue-only copy of EP46 (1D7tjvo2HI8-...) is truncated at 7 MiB (decode "partial file"); rebuilt from source with demucs_venv + qa.py gate into sc_first5/local_xmas2/ (truncated copy kept as sc_first5/local_xmas2_EP46_truncated.mp4). Drive copy itself NOT replaced.
+- Re-render from local_xmas2 failed: disk full (206 MB free). Deleted only my two failed christmas_2 renders (2.6 GB). Now ~3 GB free; render needs ~3 GB. Owner declined the cleanup question — nothing else deleted.
+- Pending: owner frees disk -> render christmas:2 with OUT=local_xmas2 (one-liner in render_christmas_2.out history), upload Christmas P1/P2 (12-11/12-12 00:00Z); A/B after owner verification.
+
 ## Log 2026-12-03 04:40 UTC — INSTR 1202T1310Z follow-through (Screen Central YouTube)
 - Owner chat: skip Renovation EP25 (skip_eps in sc_first5/series.json; Part 1 = 28 eps); Upload-Post billing paid; Studio via Chrome channel_switcher -> Screen Central works.
 - Ex Hunted P1 68PqomveMQI public, Studio gate passed (AI = Yes, no notices). A/B title test BLOCKED: YouTube "one-time verification" (phone/ID) must be done by owner.
