@@ -1,5 +1,23 @@
 # Scrapper Memory
 
+## Log 2026-12-03 04:40 UTC — INSTR 1202T1310Z follow-through (Screen Central YouTube)
+- Owner chat: skip Renovation EP25 (skip_eps in sc_first5/series.json; Part 1 = 28 eps); Upload-Post billing paid; Studio via Chrome channel_switcher -> Screen Central works.
+- Ex Hunted P1 68PqomveMQI public, Studio gate passed (AI = Yes, no notices). A/B title test BLOCKED: YouTube "one-time verification" (phone/ID) must be done by owner.
+- Raccoon P2 0lQPGKXB-fY uploaded via staged media upload (REST /api/upload gave Bad Gateway x2), publishAt 12-08 00:00Z, custom thumb verified (SSIM 0.94).
+- S5 PwzvCq8BOVo publishAt 12-04 16:00Z, S6 ysD67cXYdYA publishAt 12-05 16:00Z; descriptions re-pointed to Part 2 eJm_ALepMzg (full movie m2t15zRlXBQ is still private).
+- Queued (background): Renovation P1/P2 upload at 08:05Z (targets 12-09 / 12-10 00:00Z, publishAt set after upload); Christmas P1/P2 render.
+- Pending: day-2 Shorts ids (12-03 17-23Z); Renovation publishAt; Christmas upload 12-11/12-12; A/B tests after owner verification; RESULT report refresh.
+
+## Log 2026-12-03 01:36 UTC — unattended ops: #11358 DR Long FB "unknown", NEEDS OWNER (RESULT_SCRAPPER_20261203T0136Z, Drive 1IWfW1x-gUeKjWy3MWd9Gcgm9xHpPKOKG)
+- #11358 Christmas Home for Dad Part 2 (Eps 1-62, 89:44) Dramarama:facebook, slot 01:00Z: sent 01:00:53Z, state unknown, no request_id; Upload-Post get_status = not found, history has no DR FB upload after 00:00:47Z. Probably the 90-min upload failed before Upload-Post answered. Uncertain + slot passed -> no retry/move. Row stays "posting".
+- publish_ops rc 3; uploaded via Drive connector. notify sent. No INSTR handled. Not committed (ops session).
+- NEEDS OWNER: check DR FB page; if not posted, new 8 PM ET LongForm slot for #11358 (maybe smaller file).
+
+## Log 2026-12-03 01:06 UTC — unattended ops: INSTR 1203T0050Z_SC_30DAY_SEO reported, not run (RESULT_SCRAPPER_20261203T0106Z, Drive 1M08Lma3r6cOS77_nm3MlbOQVpajSaNNZ)
+- Asked (HEAD): 30 days of Screen Central YouTube, 15 series, Part 1/2 + full SEO package (folder 1SCpQM04CyRP29EBLV77VFtH12lIwIeUL), 8 Shorts/day, private then publishAt per calendar; Heiress on hold (wrong-story eps), Christmas EP084 silence check, Blood Vengeance narrator kept; DR FB stock refill to 30 days.
+- Needs the owner phrase, not pre-approved, so nothing changed. publish_ops rc 3; uploaded via Drive connector. notify sent. last_instr = 1203T0050Z. Not committed (ops session).
+- NEEDS OWNER: "run INSTR 1203T0050Z unattended"; Upload-Post payment before 12-09 12:27Z; Studio access.
+
 ## Log 2026-12-02 23:30 UTC — INSTR 1202T1310Z run unattended (owner: "run INSTR 1202T1310Z unattended") — RESULT_SCRAPPER_20261202T2330Z_SC_DAILY_LAUNCH (Drive 1CH76NGP5Ny8y1kzF6BeqjE7s37Gm-BI6; local data/ops/results/)
 - §0: 3,219 Cinama clip rows → Ready FB/IG/X only; LongForm #4819/#4824/#4840/#4830 deleted; #9687 ≠ Ex Hunted (not exclusive, restored); Lucifer Short YNjPRLGa1qI private. Snapshot sc_1310z/q_pre_20261202T222631Z.json.
 - Screen Central schedule (publishAt UTC, all private until then): ExH P1 68PqomveMQI 12-03 00:00 · ExH P2 eJm_ALepMzg 12-04 00:00 · 60 Days P1 QPfa_P-5hns 12-05 00:00 · 60 Days P2 Ppab7-qlmSw 12-06 00:00 · Raccoon P1 uploading (target 12-07 00:00). Playlist PLdi09AXa4Wss.
