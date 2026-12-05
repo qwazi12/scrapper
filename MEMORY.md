@@ -1,5 +1,16 @@
 # Scrapper Memory
 
+## Log 2026-12-05 16:35 UTC — DramaRama FB slot fix + Screen Central movie Shorts 4/day on YouTube (owner OK)
+- FB views down (page views 107k Nov 30 -> 6k Dec 5): no penalty; cause = Nov 30 plan gave My Ex (the only series with traction) 1 slot/day, Sunblade 19+21 ET, 5 pilot slots (all 19 pilots dropped). Owner: "improve and implement a fix".
+- drfb1129/fb_plan.py: My Ex 09/13/19 ET, Sunblade 21 only, pilots 11/15/17/23 (11 = Ep 2 second chance first). daily.py rule: promote >=5k (was 10k), Ep 2 once >=1.5k (was 3k). Christmas Vow (#9766, 1,732) re-decided -> Ep 2 #9767 Sun Dec 6 11 ET, copy by rewrite.py. Applied 104 pin changes, 0 errors (fb_plan_applied_20261205T162858Z.json). Undo: drfb1129/snap_20261205T162827Z/. daily.py restarted (bg bvj2n5rp0). 27 My Ex parts left (34-60) = ~9 days at 3/day, then a new winner is needed.
+- Screen Central (Cinama) YouTube movie Shorts: Movie Clips override youtube times 8 -> 10/14/18/22 ET (only change; snapshot data/ops/sc_movie_shorts_schedule_pre_20261205T163151Z.json). Added Cinama:youtube to the next 120 ready Movie Clips rows in posting order (30 days; ledger data/ops/sc_movie_shorts_yt_added_*.json; none had been on YouTube before). FB/IG/X unchanged. First YouTube Short: #1339 at 14:00 ET today. Pending: extend YouTube to more rows before ~Jan 4; watch Screen Central YouTube daily total (4 Shorts + long-form uploads) vs the ~6/day upload limit.
+
+## Log 2026-12-04 12:40 UTC — unattended ops: INSTR 1204T1215Z + 1204T1230Z reported, not run (RESULT_SCRAPPER_20261204T1240Z, Drive 1K-8EeEPuU6qheeHpDMaVemxtxxGXie6K)
+- 1230Z replaces 1215Z and 1203T0050Z. It asks for SC YouTube back to movie clips at 8/day (14+ days queued, Ex Hunted Shorts stopped) and the DramaRama YouTube planner back on: 7 Shorts + 1 long-form at 19:00 ET, QA re-makes 7 days ahead, starting with My Ex Never Filed Our Divorce. Why: SC drama views are tiny; DR Shorts got 1k-12k.
+- Needs the owner phrase, not pre-approved, so nothing changed. Conflicts: S6 ysD67cXYdYA still scheduled 12-05 16:00Z; Christmas P1/P2 SC uploads would go over the 8/day cap.
+- publish_ops rc 3 (mount not visible); uploaded via Drive connector. notify sent. last_instr = 1204T1230Z. Not committed (ops session).
+- NEEDS OWNER: "run INSTR 1204T1230Z unattended" + decide on S6 and Christmas.
+
 ## Log 2026-12-03 12:25 UTC — Renovation scheduled; Christmas P2 blocked on disk space
 - Renovation P1 YuZhXWVbcb4 publishAt 12-09 00:00Z, P2 LDMxowwiJJQ publishAt 12-10 00:00Z (verified via youtube_read; AI flag on; chapters skip EP25).
 - Christmas P1 rendered OK (sc_first5/out/christmas_1.mp4, 43 eps, 65.8 min, -14.3 LUFS) — not uploaded yet (target 12-11 00:00Z).
