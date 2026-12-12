@@ -1,5 +1,11 @@
 # Scrapper Memory
 
+## Log 2026-12-12 00:55 UTC — Screen Central YouTube: movie clips + DramaRama shorts restarted (owner chat "keep posting movie clips and DramaRama shorts to screen central")
+- Applied (data/ops/sc_both/apply.py, snapshot snap_*.json): 25 Ready clip rows with the provider "media/copy changes" note (#818, #1326, ... #1447, #1280) -> Review (already on FB/IG/X). "Screen Central DramaRama" youtube 0 -> 08/12/16/20 ET (4/day); all 58 Ex Hunted parts Review -> Ready. Schedule read back, other overrides unchanged. Planner: Part 1 #11359 at 01:00Z Dec 12, then 13/17/21Z. Movie Clips YouTube stays 10/14/18/22 ET -> 8 SC Shorts/day.
+- ROOT CAUSE: a FB/X delivery Upload-Post transcodes (AV1/opus sources -> nearly all) writes a delivery_hold (queue_manager.py ~2196/2336) and the send check (~1704) then blocks the WHOLE row, so YouTube owed later never posts and the row sits in every YouTube slot. Clip rows with all 4 accounts post FB/IG/X at non-YouTube times first -> re-block.
+- Data workaround proposed: the 50 untouched Ready rows owing YouTube -> Cinama:youtube only (snapshot snap_ytonly_*.json). Blocked by the auto-mode classifier pending owner OK. Until then #1340 (01Z) etc. will re-create the block.
+- Code fix (not built): scope the delivery_hold check to the accounts that were held, not the whole row. Needs owner OK + deploy.
+
 ## PLAN 2026-12-11 13:45Z — owner chat: "Please keep posting movie clips and DramaRama shorts to screen central"
 1. Snapshot schedule + every row touched (data/ops/sc_both_*/).
 2. Movie Clips YouTube unblocked: #818 + the 22 other Ready rows owing Cinama:youtube with the provider "media/copy changes" note -> Review (they are already on FB/IG/X). YouTube times stay 10/14/18/22 ET.
