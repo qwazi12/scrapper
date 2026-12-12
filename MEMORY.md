@@ -5,7 +5,10 @@
 - Owner asked to repost "Agent 47's lethal aura in Hitman: Agent 47 🔥" today with new title/description (2.3M views, 7D top content).
 - Found it: Screen Central YouTube cNm4CDNe2ew, published 2026-10-27 13:02Z (via youtube_read search for_mine). Not in queue (archived rows purged), not in FB/IG media back to Nov 7/Nov 25.
 - Downloaded native H.264 720x800 60fps 54.4s to data/ops/repost_agent47/agent47_h264.mp4 (gitignored); AV1 copy also there.
-- Pending: owner picks platform(s) + title; post via Upload-Post only after approval. YouTube re-upload of the same clip on the same channel risks reused-content flags.
+- POSTED 2026-12-12 15:49Z (owner approved option 1 for FB+IG): Upload-Post request e4550e602f1c464c8d2ae5d6a9d7f7e7, both success.
+  - Facebook Reel (Screen Central page): https://www.facebook.com/reel/1170028559215908 (Upload-Post upscaled 720x800 into 1080-range Reel spec)
+  - Instagram Reel: https://www.instagram.com/reel/Dg2qZ3IBQkn/
+  - Posted directly via Upload-Post, outside the Scrapper queue. Not reposted to YouTube.
 
 - ops_watch at 11:05Z failed again (APPLIED csv mv hit Errno 11 at 10:35Z and 11:05Z). Google Drive processes 2917/62393 still running. 0 missed Ready slots; last posts #1340 03:05Z, #6737 04:05Z; nothing due 05-11Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
 - NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
