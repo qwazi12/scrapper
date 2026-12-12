@@ -1,5 +1,15 @@
 # Scrapper Memory
 
+## PLAN 2026-12-11 13:45Z — owner chat: "Please keep posting movie clips and DramaRama shorts to screen central"
+1. Snapshot schedule + every row touched (data/ops/sc_both_*/).
+2. Movie Clips YouTube unblocked: #818 + the 22 other Ready rows owing Cinama:youtube with the provider "media/copy changes" note -> Review (they are already on FB/IG/X). YouTube times stay 10/14/18/22 ET.
+3. "Screen Central DramaRama" (Ex Hunted, 58 parts, Cinama:youtube, dialogue-only copies): youtube 0 -> 08/12/16/20 ET (4/day). Total SC YouTube Shorts = 8/day (owner cap). All 58 rows Review -> Ready, posting in part order (~15 days).
+4. Read back schedule + rows; watch the next slots; log + push.
+
+## Log 2026-12-12 00:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0010Z, Drive 1F4ZVMqpp7792-1_wbdULtnAdVGEBZRaJ)
+- The daily 12-session cap ran out around 17:00Z Dec 11, so the failures from 17:05Z to 23:35Z got no session; this is the first session of Dec 12. Same Google Drive processes (2917, 62393). #818 missed 15Z on its hold; the scheduler re-planned it to 03:00Z Dec 12. 0 missed Ready slots; 5 posts went out 16-22Z; #5514/#4963 submitted for 00Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR. publish_ops hung (stopped after 60 s), so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; clear the #818 hold before 03Z; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows.
+
 ## Log 2026-12-11 13:25 UTC — owner asked why Movie Clips + DramaRama shorts aren't posting (read-only diagnosis, no changes)
 - Screen Central YouTube: 0 Shorts since ~Dec 5. #818 (Maleficent, Cinama:youtube only) carries a delivery_hold (queue_manager.py:1706; its Dec 5 FB post was transcoded AV1/opus -> AAC by Upload-Post) and the planner re-puts it in every YouTube slot (10/14/18/22 ET), so each of those slots posts nothing — FB/IG also run at 4/day (08/12/16/20 ET) instead of 8. 23 of 75 Ready rows owing SC YouTube carry the same provider-changes note (#1326 next at 19Z).
 - DramaRama: FB posting normally (every 2 h 09-23 ET, last #7300 04:00Z). YouTube and X are 0 in the schedule on purpose (YouTube paused since the Nov 6 AdRev claim; INSTR 1204T1230Z to restart it never got the owner phrase). Screen Central DramaRama YouTube also 0.
