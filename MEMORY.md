@@ -1,5 +1,55 @@
 # Scrapper Memory
 
+## Log 2026-12-12 11:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T1110Z, Drive 1VvSAF68k8fHemQh0Dh2hp2S1l-W0TN3O)
+### 2026-12-12 — Agent 47 repost: source downloaded (nothing posted yet)
+- Owner asked to repost "Agent 47's lethal aura in Hitman: Agent 47 🔥" today with new title/description (2.3M views, 7D top content).
+- Found it: Screen Central YouTube cNm4CDNe2ew, published 2026-10-27 13:02Z (via youtube_read search for_mine). Not in queue (archived rows purged), not in FB/IG media back to Nov 7/Nov 25.
+- Downloaded native H.264 720x800 60fps 54.4s to data/ops/repost_agent47/agent47_h264.mp4 (gitignored); AV1 copy also there.
+- Pending: owner picks platform(s) + title; post via Upload-Post only after approval. YouTube re-upload of the same clip on the same channel risks reused-content flags.
+
+- ops_watch at 11:05Z failed again (APPLIED csv mv hit Errno 11 at 10:35Z and 11:05Z). Google Drive processes 2917/62393 still running. 0 missed Ready slots; last posts #1340 03:05Z, #6737 04:05Z; nothing due 05-11Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 10:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T1010Z, Drive 1dhbrgsmuMgp_q0mhLtBoAIBP1g10txXK)
+- ops_watch at 10:05Z failed again (APPLIED csv mv hit Errno 11 at 09:35Z and 10:05Z). Google Drive processes 2917/62393 still running. 0 missed Ready slots; last posts #1340 03:05Z, #6737 04:05Z; nothing due 05-10Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 09:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0910Z, Drive 1etZo72wTQOCNLVCD4Z9EnClEpmlmETU8)
+- ops_watch at 09:05Z failed again (APPLIED csv mv hit Errno 11). Google Drive processes 2917/62393 still running. 0 missed Ready slots; last posts #1340 03:05Z, #6737 04:05Z; nothing due 05-09Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 08:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0810Z, Drive 1sf9lo8crGp_l069OZsR0gDaUwrzZuqnV)
+- ops_watch at 08:05Z failed again (APPLIED csv mv hit Errno 11). Google Drive processes 2917/62393 still running. 0 missed Ready slots; last posts #1340 03:05Z, #6737 04:05Z; nothing due 05-08Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 07:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0710Z, Drive 1GL2h2qBdMhXu6Fz8R6gBdZt_wPjvP3Cp)
+- ops_watch at 07:05Z failed again (06:35Z mv also hit Errno 11). Google Drive process 62393 still running. 0 missed Ready slots; last posts #1340 03:05Z, #6737 04:05Z; nothing due 05-07Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 06:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0610Z, Drive 1myxj4OvcK6P0hy9ULeLTe28bEy8CVAJ5)
+- ops_watch at 06:05Z failed again (05:35Z was quiet). Same Google Drive processes (2917, 62393). 0 missed Ready slots; no posts since #6737 DR FB 04:05Z, nothing due 05Z/06Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3 ("ops folder not found"), so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 05:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0510Z, Drive 1ucIOVnRcvGdWu3XoHufdTpSFmn4bA6tX)
+- ops_watch at 05:05Z failed again (04:35Z was quiet). Same Google Drive processes (2917, 62393). 0 missed Ready slots; last post #6737 DR FB 04:05Z, nothing due 05Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3 ("ops folder not found"), so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 04:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0410Z, Drive 1Fiv06zYC6VuNOlzLmywoJgzXpPUOft4P)
+- ops_watch at 04:05Z failed again (03:35Z was quiet). Same Google Drive processes (2917, 62393). 0 missed Ready slots; #1340 Cinama YT posted 03:05Z, #6737 DR FB 04:05Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops failed ("ops folder not found"), so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 03:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0310Z, Drive 1kI3i7Q1od4uLot7ldeBuls3_swBL4FCr)
+- ops_watch at 03:05Z failed again (02:35Z was quiet). Same Google Drive processes (2917, 62393). 0 missed Ready slots; #1340 Cinama YT submitted for 03Z (posting); next #6737 DR FB 04Z, #936 + #11360 13Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 02:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0210Z, Drive 1ZCzu4F1m97r_ZvwxRPAeaB-hi6ohvcJs)
+- ops_watch at 02:05Z failed again (01:35Z was quiet). Same Google Drive processes (2917, 62393). 0 missed Ready slots; #1275 + #11359 (SC DramaRama Part 1) posted 01:06Z, #5111 DR FB 02:05Z. Next #1340 Cinama YT 03Z, #6737 DR FB 04Z, #936 + #11360 13Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
+
+## Log 2026-12-12 01:10 UTC — unattended ops: Drive mount Errno 11 again (RESULT_SCRAPPER_20261212T0110Z, Drive 1q0k-vgcKMvzCmUMWAd5vkZXqP_p76knW)
+- ops_watch at 01:05Z failed again (00:35Z was quiet). Same Google Drive processes (2917, 62393). #818 is now in Review (owner's 00:55Z change), so it no longer blocks a slot. 0 missed Ready slots; #5514/#4963 posted 00:06Z; #1275 + #11359 (SC DramaRama Part 1) posting for 01Z. Same 4 error / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
+- NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows.
+
 ## Log 2026-12-12 00:55 UTC — Screen Central YouTube: movie clips + DramaRama shorts restarted (owner chat "keep posting movie clips and DramaRama shorts to screen central")
 - Applied (data/ops/sc_both/apply.py, snapshot snap_*.json): 25 Ready clip rows with the provider "media/copy changes" note (#818, #1326, ... #1447, #1280) -> Review (already on FB/IG/X). "Screen Central DramaRama" youtube 0 -> 08/12/16/20 ET (4/day); all 58 Ex Hunted parts Review -> Ready. Schedule read back, other overrides unchanged. Planner: Part 1 #11359 at 01:00Z Dec 12, then 13/17/21Z. Movie Clips YouTube stays 10/14/18/22 ET -> 8 SC Shorts/day.
 - ROOT CAUSE: a FB/X delivery Upload-Post transcodes (AV1/opus sources -> nearly all) writes a delivery_hold (queue_manager.py ~2196/2336) and the send check (~1704) then blocks the WHOLE row, so YouTube owed later never posts and the row sits in every YouTube slot. Clip rows with all 4 accounts post FB/IG/X at non-YouTube times first -> re-block.
