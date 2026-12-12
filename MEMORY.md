@@ -8,7 +8,10 @@
 - POSTED 2026-12-12 15:49Z (owner approved option 1 for FB+IG): Upload-Post request e4550e602f1c464c8d2ae5d6a9d7f7e7, both success.
   - Facebook Reel (Screen Central page): https://www.facebook.com/reel/1170028559215908 (Upload-Post upscaled 720x800 into 1080-range Reel spec)
   - Instagram Reel: https://www.instagram.com/reel/Dg2qZ3IBQkn/
-  - Posted directly via Upload-Post, outside the Scrapper queue. Not reposted to YouTube.
+  - Posted directly via Upload-Post, outside the Scrapper queue.
+  - CORRECTION: owner actually wanted YouTube only ("Only YouTube"). Owner chose to KEEP the FB/IG posts.
+  - YouTube posted 2026-12-12 ~15:53Z: https://www.youtube.com/watch?v=-zco9Yq8n4k (request 08378b4eb1a84a4995b5a7e6a65a95fe). Owner said it sits OUTSIDE the 8/day cap (one-off 9th today).
+  - Lesson: when owner names a video from a platform's analytics, ask/confirm the target platform before posting; don't infer FB/IG from my own recommendation.
 
 - ops_watch at 11:05Z failed again (APPLIED csv mv hit Errno 11 at 10:35Z and 11:05Z). Google Drive processes 2917/62393 still running. 0 missed Ready slots; last posts #1340 03:05Z, #6737 04:05Z; nothing due 05-11Z. Next #936 + #11360 13Z, #9761 14Z, #1011 15Z. Same 4 error / 3 old posting / 32 retry rows. No new INSTR (Drive connector search). publish_ops rc 3, so the result was uploaded via the Drive connector. notify sent. Not committed (ops session).
 - NEEDS OWNER: restart Google Drive; a login that lasts (setup-token); "run INSTR 1206T1500Z unattended"; 32 stale retry rows; 8 Posting Review rows; delivery_hold code fix OK.
